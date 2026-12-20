@@ -1,0 +1,35 @@
+pipeline{
+  agent any
+  stages{
+    stage('checkout'){
+      steps{
+        checkout scm
+      }
+    }
+    stage('build'){
+      steps{
+        echo "verifying python applicatipon..."
+        bat '"C:\\Users\\manasvi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -m py_compile app.py'
+      }
+    }
+    stage('test'){
+      steps{
+        echo "excuting automated tests"
+        bat '"C:\\Users\\manasvi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"  -m unittest app'
+      }
+    }
+    stage('run'){
+      steps{
+        bat '"C:\\Users\\manasvi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"  app.py'
+      }
+    }
+  }
+  post{
+    success{
+      echo "CI PIPELINE SUCCESS"
+    }
+    failure{
+      echo "CI PIPELINE FAILED"
+    }
+  }
+}
